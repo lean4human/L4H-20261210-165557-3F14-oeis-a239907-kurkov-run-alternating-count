@@ -24,6 +24,30 @@
           "value": "这个恒等式将二进制全一块的重叠交错计数，与移位后对应奇数赋值的位置计数联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "At zero both finite ranges are empty and the equality is 0 = 0. At positive indices the final shift is floor(log₂ n), and blocks longer than the binary length have zero count.",
+        "correspondence": {
+          "conclusion": "The frozen proposition equates the alternating count subtracted from the integer image of n with the integer image of n minus the valuation count.",
+          "correspondence": "Nat.size gives L(n), testBit detects blocks, Icc 1 n.size bounds the sum, and range n.size with padicValNat and Odd defines the right-hand count.",
+          "definitions": "The manuscript counts overlapping all-one blocks by starting position and expresses A329320 as the number of shifts with odd valuation at the quotient plus one.",
+          "hypotheses": "The only input domain is n ∈ ℕ. The ordinary binary expansion has no leading zeros, and the valuation input is always positive by construction.",
+          "reviewer": "site-review-FYG7g3HGeJE0PxFfxL30TR4rMBc8J2w705lChpOUPT4",
+          "scope": "The target covers every index, including zero. The A035263 characterization used to interpret A329320 is a cited source dependency outside the Lean proposition.",
+          "source_statement": "OEIS A239907 FORMULA (%F) contains Kurkov’s single conjecture a(n) = n − A329320(n) for every nonnegative integer n, dated 13 October 2021."
+        },
+        "dependencies": "The manuscript relies on A239907 NAME and FORMULA, the A329320 sum in the tooltip, and the fixed dossier’s positive-input valuation characterization and zero convention. Lean imports Mathlib’s natural size and p-adic valuation modules.",
+        "domains": "Indices, lengths, counts and valuation arguments are natural numbers. Both sides of the target use integer arithmetic for signed summands and differences.",
+        "evidence": {
+          "audit_sha256": "f6cc98ed72fd1aa45ecf074d26f55429b70915fea1b7c68792f3638b854393ba",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dca1dabf4de07d1f2d0ea62f661c5c46d320890d79d744eaf4a806d129a416df"
+        },
+        "nonvacuity": "The quantifier includes zero and positive naturals. The example c(7,2) = 2 illustrates a concrete count governed by the same definitions.",
+        "preparer": "site-publication-a32026d3f4dc22b22454a42e38a09c2c2bd8df63",
+        "reviewer": "site-review-FYG7g3HGeJE0PxFfxL30TR4rMBc8J2w705lChpOUPT4",
+        "source_sha256": "c26dae454a26c416f953bc01102566c8a0ddffc44bc6fc67496075fdb21c1e28",
+        "target_digest": "83dc81b3e25a33655905096c650ea38b3586b0ffdc77a03a32b123a14c3e3617"
+      },
       "source": {
         "authors": [
           "Mikhail Kurkov"
@@ -34,7 +58,7 @@
         "revision": "a32026d3f4dc22b22454a42e38a09c2c2bd8df63",
         "sha256": "c26dae454a26c416f953bc01102566c8a0ddffc44bc6fc67496075fdb21c1e28"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "83dc81b3e25a33655905096c650ea38b3586b0ffdc77a03a32b123a14c3e3617"
     }
   }
