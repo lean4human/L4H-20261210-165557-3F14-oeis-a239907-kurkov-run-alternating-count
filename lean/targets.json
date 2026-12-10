@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-165557-3F14-oeis-a239907-kurkov-run-alternating-count",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a nonnegative integer $n$, let $L(n)$ be its binary length, with $L(0)=0$. For $k\\ge 1$, let $c(n,k)$ be the number of occurrences of $k$ consecutive ones in the binary expansion of $n$, counting overlapping occurrences. For example, $c(7,2)=2$ because the block $11$ occurs twice in $111$.\n\nNo blocks longer than $L(n)$ occur. OEIS A239907 uses the following alternating sum.\n$$\na(n)=n-\\sum_{k=1}^{L(n)}(-1)^{k+1}c(n,k)\n$$\n\nThe following count gives the valuation form of OEIS A329320.\n$$\nb(n)=\\#\\left\\{i\\in\\mathbb N\\mid 0\\le i<L(n),\\ v_2\\!\\left(1+\\left\\lfloor n/2^i\\right\\rfloor\\right)\\text{ is odd}\\right\\}\n$$\n\nHere $v_2(m)$ is the exponent of $2$ in a positive integer $m$. For $n>0$, the defining sum for A329320 has summands $1-\\mathrm{A035263}(1+\\lfloor n/2^i\\rfloor)$ over the same indices. The valuation description of A035263 identifies each summand with the indicator of odd valuation. At $n=0$, use the empty range, so $a(0)=b(0)=0$.\n\nProve Kurkov’s conjecture that $a(n)=n-b(n)$ for every nonnegative integer $n$.",
+          "title": "Kurkov’s OEIS A239907 conjecture on alternating counts of blocks of ones",
+          "value": "The identity connects an alternating count of overlapping binary blocks to a count of positions with odd valuation after a binary shift."
+        },
+        "zh": {
+          "statement": "对非负整数 $n$，令 $L(n)$ 为其二进制位数，约定 $L(0)=0$。对 $k\\ge 1$，令 $c(n,k)$ 为 $n$ 的二进制展开中由 $k$ 个连续的 $1$ 构成的块的出现次数，重叠的出现分别计数。例如 $111$ 中的块 $11$ 出现两次，因此 $c(7,2)=2$。\n\n长度超过 $L(n)$ 的全一块不会出现。OEIS A239907 采用下面的交错和式。\n$$\na(n)=n-\\sum_{k=1}^{L(n)}(-1)^{k+1}c(n,k)\n$$\n\n下面的计数给出 OEIS A329320 的二进赋值表述。\n$$\nb(n)=\\#\\left\\{i\\in\\mathbb N\\mid 0\\le i<L(n),\\ v_2\\!\\left(1+\\left\\lfloor n/2^i\\right\\rfloor\\right)\\text{ 为奇数}\\right\\}\n$$\n\n这里 $v_2(m)$ 为正整数 $m$ 中因子 $2$ 的指数。对 $n>0$，A329320 的定义对同一指标范围求和，每项为 $1-\\mathrm{A035263}(1+\\lfloor n/2^i\\rfloor)$。A035263 的赋值表述说明，每项恰为相应赋值取奇数的指示量。当 $n=0$ 时，采用空指标范围，因此 $a(0)=b(0)=0$。\n\n证明 Kurkov 的猜想，即对每个非负整数 $n$ 都有 $a(n)=n-b(n)$。",
+          "title": "Kurkov 的 OEIS A239907 猜想：二进制全一块的交错计数",
+          "value": "这个恒等式将二进制全一块的重叠交错计数，与移位后对应奇数赋值的位置计数联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mikhail Kurkov"
+        ],
+        "locator": "A239907, FORMULA (%F), the sole conjecture, dated 13 October 2021. NAME (%N) defines the alternating count and OFFSET (%O) starts it at zero. The A329320 link in FORMULA displays the defining sum.",
+        "path": "README.md",
+        "prior_credit": "N. J. A. Sloane contributed the sequence entry in 2014. Mikhail Kurkov posted the conjecture in 2021 and credits its discovery to Sequence Machine. The cited Trureturing theorem proves the full equality at all natural indices under the valuation description of A329320 used in the statement.",
+        "revision": "a32026d3f4dc22b22454a42e38a09c2c2bd8df63",
+        "sha256": "c26dae454a26c416f953bc01102566c8a0ddffc44bc6fc67496075fdb21c1e28"
+      },
+      "state": "preparing",
+      "target_digest": "83dc81b3e25a33655905096c650ea38b3586b0ffdc77a03a32b123a14c3e3617"
+    }
+  }
 }
