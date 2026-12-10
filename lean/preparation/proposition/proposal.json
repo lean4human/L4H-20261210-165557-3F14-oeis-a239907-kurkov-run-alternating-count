@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a nonnegative integer $n$, let $L(n)$ be its binary length, with $L(0)=0$. For $k\\ge 1$, let $c(n,k)$ be the number of occurrences of $k$ consecutive ones in the binary expansion of $n$, counting overlapping occurrences. For example, $c(7,2)=2$ because the block $11$ occurs twice in $111$.",
+      "id": "overlapping-block-count",
+      "lean_fragment": "def A239907.cn (n k : ℕ) : ℕ :=\n  ((range n.size).filter fun i => ∀ j < k, n.testBit (i + j) = true).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "No blocks longer than $L(n)$ occur. OEIS A239907 uses the following alternating sum.\n$$\na(n)=n-\\sum_{k=1}^{L(n)}(-1)^{k+1}c(n,k)\n$$",
+      "id": "integer-alternating-sum",
+      "lean_fragment": "(n : ℤ) - ∑ k ∈ Finset.Icc 1 n.size, (-1 : ℤ) ^ (k + 1) * (A239907.cn n k : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The following count gives the valuation form of OEIS A329320.\n$$\nb(n)=\\#\\left\\{i\\in\\mathbb N\\mid 0\\le i<L(n),\\ v_2\\!\\left(1+\\left\\lfloor n/2^i\\right\\rfloor\\right)\\text{ is odd}\\right\\}\n$$",
+      "id": "shifted-valuation-count",
+      "lean_fragment": "noncomputable def A239907.b (n : ℕ) : ℕ :=\n  ((range n.size).filter fun i => Odd (padicValNat 2 (n / 2 ^ i + 1))).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $v_2(m)$ is the exponent of $2$ in a positive integer $m$. For $n>0$, the defining sum for A329320 has summands $1-\\mathrm{A035263}(1+\\lfloor n/2^i\\rfloor)$ over the same indices. The valuation description of A035263 identifies each summand with the indicator of odd valuation.",
+      "id": "positive-index-sequence-interpretation",
+      "lean_fragment": "Odd (padicValNat 2 (n / 2 ^ i + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At $n=0$, use the empty range, so $a(0)=b(0)=0$.",
+      "id": "zero-index",
+      "lean_fragment": "  ∀ n : ℕ,\n    (n : ℤ) - ∑ k ∈ Finset.Icc 1 n.size, (-1 : ℤ) ^ (k + 1) * (A239907.cn n k : ℤ) =\n      (n : ℤ) - (A239907.b n : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove Kurkov’s conjecture that $a(n)=n-b(n)$ for every nonnegative integer $n$.",
+      "id": "kurkov-universal-equality",
+      "lean_fragment": "  ∀ n : ℕ,\n    (n : ℤ) - ∑ k ∈ Finset.Icc 1 n.size, (-1 : ℤ) ^ (k + 1) * (A239907.cn n k : ℤ) =\n      (n : ℤ) - (A239907.b n : ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a32026d3f4dc22b22454a42e38a09c2c2bd8df63",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target expresses the all-index equality in integer arithmetic using a finite length interval and a finite count of valuation positions.",
+      "credit": "N. J. A. Sloane contributed OEIS A239907 in 2014. Mikhail Kurkov posted the conjecture in 2021 and credited Sequence Machine with noticing it. The pinned TrureTuring declaration supplies the formal proof for the valuation presentation.",
+      "motivation": "The conjecture connects an alternating count across lengths of overlapping binary blocks of ones to the parity of a 2-adic valuation at each starting position.",
+      "statement": "For a nonnegative integer $n$, let $L(n)$ be its binary length, with $L(0)=0$. For $k\\ge 1$, let $c(n,k)$ be the number of occurrences of $k$ consecutive ones in the binary expansion of $n$, counting overlapping occurrences. For example, $c(7,2)=2$ because the block $11$ occurs twice in $111$.\n\nNo blocks longer than $L(n)$ occur. OEIS A239907 uses the following alternating sum.\n$$\na(n)=n-\\sum_{k=1}^{L(n)}(-1)^{k+1}c(n,k)\n$$\n\nThe following count gives the valuation form of OEIS A329320.\n$$\nb(n)=\\#\\left\\{i\\in\\mathbb N\\mid 0\\le i<L(n),\\ v_2\\!\\left(1+\\left\\lfloor n/2^i\\right\\rfloor\\right)\\text{ is odd}\\right\\}\n$$\n\nHere $v_2(m)$ is the exponent of $2$ in a positive integer $m$. For $n>0$, the defining sum for A329320 has summands $1-\\mathrm{A035263}(1+\\lfloor n/2^i\\rfloor)$ over the same indices. The valuation description of A035263 identifies each summand with the indicator of odd valuation. At $n=0$, use the empty range, so $a(0)=b(0)=0$.\n\nProve Kurkov’s conjecture that $a(n)=n-b(n)$ for every nonnegative integer $n$.",
+      "title": "Kurkov’s OEIS A239907 conjecture on alternating counts of blocks of ones"
+    },
+    "zh": {
+      "contribution": "冻结命题用有限长度区间和有限位置计数表示等式，在整数中求和与相减，并覆盖包括零在内的每个自然数指标。",
+      "credit": "N. J. A. Sloane 于 2014 年提交 OEIS A239907。Mikhail Kurkov 于 2021 年发表猜想，并注明它由 Sequence Machine 注意到。固定的 TrureTuring 声明给出赋值表述的形式化证明。",
+      "motivation": "猜想把二进制展开中可重叠的全一块按长度交错计数，并将所得表达式与各移位位置的二进赋值奇偶性联系起来。",
+      "statement": "对非负整数 $n$，令 $L(n)$ 为其二进制位数，约定 $L(0)=0$。对 $k\\ge 1$，令 $c(n,k)$ 为 $n$ 的二进制展开中由 $k$ 个连续的 $1$ 构成的块的出现次数，重叠的出现分别计数。例如 $111$ 中的块 $11$ 出现两次，因此 $c(7,2)=2$。\n\n长度超过 $L(n)$ 的全一块不会出现。OEIS A239907 采用下面的交错和式。\n$$\na(n)=n-\\sum_{k=1}^{L(n)}(-1)^{k+1}c(n,k)\n$$\n\n下面的计数给出 OEIS A329320 的二进赋值表述。\n$$\nb(n)=\\#\\left\\{i\\in\\mathbb N\\mid 0\\le i<L(n),\\ v_2\\!\\left(1+\\left\\lfloor n/2^i\\right\\rfloor\\right)\\text{ 为奇数}\\right\\}\n$$\n\n这里 $v_2(m)$ 为正整数 $m$ 中因子 $2$ 的指数。对 $n>0$，A329320 的定义对同一指标范围求和，每项为 $1-\\mathrm{A035263}(1+\\lfloor n/2^i\\rfloor)$。A035263 的赋值表述说明，每项恰为相应赋值取奇数的指示量。当 $n=0$ 时，采用空指标范围，因此 $a(0)=b(0)=0$。\n\n证明 Kurkov 的猜想，即对每个非负整数 $n$ 都有 $a(n)=n-b(n)$。",
+      "title": "Kurkov 的 OEIS A239907 猜想：二进制全一块的交错计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-165557-3F14-oeis-a239907-kurkov-run-alternating-count",
+  "review_scope": {
+    "boundary_cases": "At zero both finite ranges are empty and the equality is 0 = 0. At positive indices the final shift is floor(log₂ n), and blocks longer than the binary length have zero count.",
+    "correspondence": {
+      "conclusion": "The frozen proposition equates the alternating count subtracted from the integer image of n with the integer image of n minus the valuation count.",
+      "correspondence": "Nat.size gives L(n), testBit detects blocks, Icc 1 n.size bounds the sum, and range n.size with padicValNat and Odd defines the right-hand count.",
+      "definitions": "The manuscript counts overlapping all-one blocks by starting position and expresses A329320 as the number of shifts with odd valuation at the quotient plus one.",
+      "hypotheses": "The only input domain is n ∈ ℕ. The ordinary binary expansion has no leading zeros, and the valuation input is always positive by construction.",
+      "reviewer": "site-review-FYG7g3HGeJE0PxFfxL30TR4rMBc8J2w705lChpOUPT4",
+      "scope": "The target covers every index, including zero. The A035263 characterization used to interpret A329320 is a cited source dependency outside the Lean proposition.",
+      "source_statement": "OEIS A239907 FORMULA (%F) contains Kurkov’s single conjecture a(n) = n − A329320(n) for every nonnegative integer n, dated 13 October 2021."
+    },
+    "dependencies": "The manuscript relies on A239907 NAME and FORMULA, the A329320 sum in the tooltip, and the fixed dossier’s positive-input valuation characterization and zero convention. Lean imports Mathlib’s natural size and p-adic valuation modules.",
+    "domains": "Indices, lengths, counts and valuation arguments are natural numbers. Both sides of the target use integer arithmetic for signed summands and differences.",
+    "nonvacuity": "The quantifier includes zero and positive naturals. The example c(7,2) = 2 illustrates a concrete count governed by the same definitions.",
+    "preparer": "site-publication-a32026d3f4dc22b22454a42e38a09c2c2bd8df63",
+    "reviewer": "site-review-FYG7g3HGeJE0PxFfxL30TR4rMBc8J2w705lChpOUPT4",
+    "source_sha256": "c26dae454a26c416f953bc01102566c8a0ddffc44bc6fc67496075fdb21c1e28",
+    "target_digest": "83dc81b3e25a33655905096c650ea38b3586b0ffdc77a03a32b123a14c3e3617"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mikhail Kurkov"
+    ],
+    "locator": "A239907, FORMULA (%F), the sole conjecture, dated 13 October 2021. NAME (%N) defines the alternating count and OFFSET (%O) starts it at zero. The A329320 link in FORMULA displays the defining sum.",
+    "path": "README.md",
+    "prior_credit": "N. J. A. Sloane contributed the sequence entry in 2014. Mikhail Kurkov posted the conjecture in 2021 and credits its discovery to Sequence Machine. The cited Trureturing theorem proves the full equality at all natural indices under the valuation description of A329320 used in the statement.",
+    "revision": "a32026d3f4dc22b22454a42e38a09c2c2bd8df63",
+    "sha256": "c26dae454a26c416f953bc01102566c8a0ddffc44bc6fc67496075fdb21c1e28"
+  },
+  "source_digest": "c26dae454a26c416f953bc01102566c8a0ddffc44bc6fc67496075fdb21c1e28",
+  "sources": {
+    "README.md": {
+      "sha256": "c26dae454a26c416f953bc01102566c8a0ddffc44bc6fc67496075fdb21c1e28"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Size\nimport Mathlib.NumberTheory.Padics.PadicVal.Basic\n\nopen Finset\n\ndef A239907.cn (n k : ℕ) : ℕ :=\n  ((range n.size).filter fun i => ∀ j < k, n.testBit (i + j) = true).card\n\nnoncomputable def A239907.b (n : ℕ) : ℕ :=\n  ((range n.size).filter fun i => Odd (padicValNat 2 (n / 2 ^ i + 1))).card\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    (n : ℤ) - ∑ k ∈ Finset.Icc 1 n.size, (-1 : ℤ) ^ (k + 1) * (A239907.cn n k : ℤ) =\n      (n : ℤ) - (A239907.b n : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "83dc81b3e25a33655905096c650ea38b3586b0ffdc77a03a32b123a14c3e3617"
+  },
+  "target_id": "proposition"
+}
