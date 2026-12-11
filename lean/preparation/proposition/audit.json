@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 0 the start set is empty. A length greater than n.size also gives zero because each candidate block crosses the end.",
+      "clause": "overlapping-block-count",
+      "conclusion": "The filtered cardinality gives c(n,k). Labeling an occurrence by its low bit gives the same count of all-one blocks as reading the usual binary word.",
+      "definitions": "The predicate n.testBit (i + j) = true requires a one at each position. Finset.card counts every qualifying start, including intersecting blocks.",
+      "dependencies": "Nat.size supplies the binary length, Nat.testBit gives the bit predicate, and Finset.filter and card implement counting.",
+      "hypotheses": "A positive-length block crossing the end of the standard binary expansion encounters a zero bit, so the bit test already enforces the fit condition.",
+      "nonvacuity": "At n = 7 and k = 2 the word 111 has two qualifying starts, as in the manuscript example.",
+      "quantifiers": "The input n ranges over the naturals. For each positive length k, the count checks every low-bit start i below n.size and every offset j below k.",
+      "scope_and_credit": "The count follows the NAME field of Sloane’s A239907 entry and the step-one windows in its Mathematica code.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the interval from 1 to 0 is empty, so the signed sum and the integer difference both equal zero.",
+      "clause": "integer-alternating-sum",
+      "conclusion": "The integer expression starts with n minus c(n,1), plus c(n,2), then minus c(n,3), matching the NAME field’s signs.",
+      "definitions": "Each count is coerced to an integer and multiplied by (-1)^(k+1). The sum is subtracted from the integer image of n.",
+      "dependencies": "Finset.Icc supplies the closed interval, A239907.cn supplies the counts, and the integer casts give ordinary signed arithmetic.",
+      "hypotheses": "Counts above the binary length are zero. This justifies expressing the OEIS alternating series as a finite sum.",
+      "nonvacuity": "For n = 7, the counts 3, 2, and 1 give 5, the entry’s term at index 7.",
+      "quantifiers": "For every natural n, the sum ranges over natural block lengths in the inclusive interval from 1 to n.size.",
+      "scope_and_credit": "Sloane’s A239907 entry defines this sum. Kurkov’s conjecture concerns the subsequent equality involving A329320.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index set is empty at zero. At positive n the final index is floor(log₂ n), the inclusive bound in the A329320 tooltip.",
+      "clause": "shifted-valuation-count",
+      "conclusion": "The filtered cardinality counts precisely the indices whose shifted argument has odd 2-adic valuation.",
+      "definitions": "Natural division by 2^i is floor division. The argument to padicValNat 2 is the quotient plus one, and Odd tests the resulting exponent.",
+      "dependencies": "Finset.range and natural division provide the index set and shift. Mathlib’s padicValNat and Odd implement the test.",
+      "hypotheses": "The divisor 2^i is positive and the valuation input is at least one. These facts follow from the definition for every n.",
+      "nonvacuity": "At n = 1 the only shift is i = 0, the argument is 2, and that index contributes one to the count.",
+      "quantifiers": "The count is defined at every natural n and includes each index i with 0 ≤ i < n.size satisfying the valuation predicate.",
+      "scope_and_credit": "This is the valuation presentation in the fixed TrureTuring dossier, associated with the A329320 sum by the A239907 tooltip.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The separate zero convention gives an empty shift range, avoiding an evaluation of the logarithm at zero.",
+      "clause": "positive-index-sequence-interpretation",
+      "conclusion": "On that range the dossier’s characterization identifies the tooltip summand with the contribution of one index to the Lean count.",
+      "definitions": "The cited characterization gives 1 − A035263(m) as the indicator of v₂(m) being odd. The Lean predicate expresses that parity.",
+      "dependencies": "The link tooltip supplies the defining sum, and the fixed dossier supplies the positive-input A035263 characterization used to interpret it.",
+      "hypotheses": "The positive n restriction belongs to the tooltip’s logarithmic range. Each valuation itself is applied to a positive argument.",
+      "nonvacuity": "At n = 1 and i = 0 the characterization applies to m = 2, a concrete positive-index instance of the summand.",
+      "quantifiers": "Here n is positive and i ranges below L(n), so each m = 1 + floor(n/2^i) is a positive integer.",
+      "scope_and_credit": "The pinned proof concerns the equality with the valuation count. The relationship to A035263 is cited source interpretation outside the formal target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A239907 has offset zero and first term zero. The dossier gives the empty shift range for the valuation count at zero.",
+      "clause": "zero-index",
+      "conclusion": "The empty sum and the empty cardinality yield zero, so both integer differences in the equality evaluate to zero.",
+      "definitions": "The convention L(0) = 0 gives Finset.range 0 for starts and Finset.Icc 1 0 for block lengths.",
+      "dependencies": "The boundary calculation uses Nat.size at zero, the empty finite range and interval, and the integer cast of zero.",
+      "hypotheses": "Zero is available by specializing the unrestricted natural quantifier, with no extra premise on how the binary representation is written.",
+      "nonvacuity": "The domain includes the inhabitant 0 : ℕ, at which the equality specializes to 0 = 0.",
+      "quantifiers": "The quantifier ∀ n : ℕ explicitly includes 0 alongside all positive indices.",
+      "scope_and_credit": "Kurkov explicitly includes zero. The A239907 data and the dossier’s empty-range convention supply the boundary values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero case is 0 = 0. The same finite-range definitions apply at every positive index, including single-bit inputs.",
+      "clause": "kurkov-universal-equality",
+      "conclusion": "Lean asserts the original equality with the alternating integer expression on the left and the integer difference n − b(n) on the right.",
+      "definitions": "The left-hand difference defines a(n), and the right-hand difference n minus the valuation count b(n) gives the stated A329320 form.",
+      "dependencies": "The equality depends on the frozen definitions of both counts, Finset.Icc, and integer arithmetic. The original sequence correspondence uses the cited valuation description.",
+      "hypotheses": "The input domain is n ∈ ℕ. The bounds on k and i and positivity of the valuation arguments follow from the definitions.",
+      "nonvacuity": "The natural domain contains zero and positive inputs. The two sides arise from independent counting expressions linked by the equality.",
+      "quantifiers": "The source says “for n >= 0”. Lean’s quantifier over ℕ includes every zero or positive index without an upper bound.",
+      "scope_and_credit": "Mikhail Kurkov posted the conjecture on 13 October 2021 and credited Sequence Machine with noticing it. TrureTuring supplies the later Lean proof for the valuation form.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dca1dabf4de07d1f2d0ea62f661c5c46d320890d79d744eaf4a806d129a416df",
+  "repository": "lean4human/L4H-20261210-165557-3F14-oeis-a239907-kurkov-run-alternating-count",
+  "reviewer_operation": "site-review-FYG7g3HGeJE0PxFfxL30TR4rMBc8J2w705lChpOUPT4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Lean target cover the overlapping block count, the finite signed integer sum, the shift count defining the valuation presentation of A329320, the positive-index source interpretation, and the zero convention. The universal equality has the same direction and natural domain as Kurkov’s sole FORMULA entry. The cited characterization of A035263 supplies source interpretation outside the formal proof obligation. The computation examples and cross-references furnish context for that single conjecture.",
+  "source_digest": "c26dae454a26c416f953bc01102566c8a0ddffc44bc6fc67496075fdb21c1e28",
+  "target_id": "proposition"
+}
